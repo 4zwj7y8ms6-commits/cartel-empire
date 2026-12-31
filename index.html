@@ -25,6 +25,9 @@
       display: flex;
       flex-direction: column;
     }
+        #map .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(180deg) brightness(82%) contrast(108%) saturate(55%);
+    }
     #map {
       position: fixed;
       inset: 0;
@@ -267,9 +270,10 @@
         { id:"tokyo", name:"Tokyo", country:"Giappone", syndicate:"Yakuza", drug:"Sintetiche", boss:"Kenji Sato", lvl:4, lat:35.7, lon:139.7, status:"PRESIDIATA", control:0, intel:15, garrison:100, police:69, income:13800, price:295, stock:80 }
       ]
     };
-
+    
     const map = L.map("map", { worldCopyJump: true }).setView([24, 12], 2);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { maxZoom: 18 }).addTo(map);
+   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
+/{z}/{x}/{y}{r}.png", { maxZoom: 18 }).addTo(map);
     const layers = {};
 
     function currentCity() { return state.cities.find(c => c.id === state.selectedId) || state.cities[0]; }
