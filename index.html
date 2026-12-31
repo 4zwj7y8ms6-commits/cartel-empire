@@ -25,169 +25,60 @@
       display: flex;
       flex-direction: column;
     }
-        #map .leaflet-tile-pane {
+    #map .leaflet-tile-pane {
       filter: invert(100%) hue-rotate(180deg) brightness(82%) contrast(108%) saturate(55%);
     }
-    #map {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background: #070b12;
-    }
+    #map { position: fixed; inset: 0; z-index: 1; background: #070b12; }
     .hud {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      padding: 10px 12px;
-      background: var(--panel);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      position: relative; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; padding: 10px 12px; background: var(--panel);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
     }
     .pill {
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 12px;
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      font-variant-numeric: tabular-nums;
+      background: rgba(0, 0, 0, 0.38); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 10px; font-size: 12px;
+      display: flex; gap: 6px; align-items: center; font-variant-numeric: tabular-nums;
     }
     .pill span { color: var(--muted); }
     .heat-wrap { display: flex; flex-direction: column; gap: 3px; min-width: 96px; }
-    .heat-bar {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.14);
-      overflow: hidden;
-    }
-    .heat-fill {
-      height: 100%;
-      width: 10%;
-      background: linear-gradient(90deg, #22c55e, #eab308, #f97316, #ef4444);
-      transition: width 0.25s ease;
-    }
+    .heat-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .heat-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #22c55e, #eab308, #f97316, #ef4444); }
     .hud-actions { margin-left: auto; display: flex; gap: 8px; }
     button {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      background: rgba(255,255,255,0.09);
-      cursor: pointer;
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+      font-size: 12px; font-weight: 700; color: var(--text);
+      background: rgba(255,255,255,0.09); cursor: pointer;
     }
     button.primary { background: var(--accent); color: #090c12; border-color: transparent; }
     button.danger { background: #dc2626; color: #fff; border-color: transparent; }
     button.good { background: #16a34a; color: #fff; border-color: transparent; }
     .dossier {
-      position: fixed;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      z-index: 10;
-      background: var(--panel);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      max-height: 48dvh;
-      overflow-y: auto;
+      position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 10;
+      background: var(--panel); backdrop-filter: blur(14px); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px; max-height: 48dvh; overflow-y: auto;
     }
-    .dossier-top {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      margin-left: 6px;
-    }
+    .dossier-top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.12); margin-left: 6px; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab.active { background: var(--accent); color: #090c12; }
-    .grid-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .kpi {
-      background: rgba(0,0,0,0.32);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-    }
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .kpi { background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
     .kpi small { display: block; color: var(--muted); font-size: 10px; }
     .kpi strong { font-size: 14px; font-variant-numeric: tabular-nums; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .crew-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-    .crew-card {
-      min-width: 175px;
-      background: rgba(0,0,0,0.32);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .crew-card { min-width: 175px; background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
     .log { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 30;
-      background: rgba(0,0,0,0.82);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: #0f1726;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    input, select {
-      width: 100%;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(0,0,0,0.35);
-      color: var(--text);
-      font-size: 14px;
-    }
+    .overlay { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .modal { width: 100%; max-width: 440px; background: #0f1726; border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    input, select { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.35); color: var(--text); font-size: 14px; }
     .diff-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .diff-card {
-      text-align: left;
-      padding: 10px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid var(--border);
-    }
+    .diff-card { text-align: left; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
     .diff-card.active { border-color: var(--accent); background: rgba(249,115,22,0.2); }
   </style>
 </head>
 <body>
   <div id="map"></div>
-
   <div class="hud">
     <div class="pill"><span>Cassa</span><strong id="hudCash">$25000</strong></div>
     <div class="pill"><span>Puliti</span><strong id="hudClean">$0</strong></div>
@@ -203,7 +94,6 @@
       <button onclick="openOnboarding()">Nuova</button>
     </div>
   </div>
-
   <div class="dossier">
     <div class="dossier-top">
       <div>
@@ -222,7 +112,6 @@
     <div id="tabContent"></div>
     <div class="log" id="logBox">Seleziona una città sulla mappa per iniziare.</div>
   </div>
-
   <div class="overlay" id="onboarding">
     <div class="modal">
       <h2 style="margin:0">CARTEL CITY: EMPIRE LIFE</h2>
@@ -240,7 +129,6 @@
       <button class="primary" onclick="startGame()">Inizia Campagna</button>
     </div>
   </div>
-
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const SYND_COLORS = {
@@ -248,7 +136,6 @@
       "Bratva": "#ef4444", "Yakuza": "#f43f5e", "Five Families": "#38bdf8",
       "The Firm": "#a855f7", "PCC": "#22c55e"
     };
-
     const state = {
       boss: "El Fantasma", difficulty: "Cartello", week: 1,
       cash: 25000, cleanCash: 0, heat: 10, sicari: 24,
@@ -270,14 +157,10 @@
         { id:"tokyo", name:"Tokyo", country:"Giappone", syndicate:"Yakuza", drug:"Sintetiche", boss:"Kenji Sato", lvl:4, lat:35.7, lon:139.7, status:"PRESIDIATA", control:0, intel:15, garrison:100, police:69, income:13800, price:295, stock:80 }
       ]
     };
-    
     const map = L.map("map", { worldCopyJump: true }).setView([24, 12], 2);
-   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
-/{z}/{x}/{y}{r}.png", { maxZoom: 18 }).addTo(map);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
     const layers = {};
-
     function currentCity() { return state.cities.find(c => c.id === state.selectedId) || state.cities[0]; }
-
     function drawMap() {
       state.cities.forEach(c => {
         const color = c.status === "CONQUISTATA" ? "#22c55e" : (SYND_COLORS[c.syndicate] || "#94a3b8");
@@ -288,11 +171,7 @@
         layers[c.id] = { circle, marker };
       });
     }
-
-    function pickDiff(d) {
-      state.difficulty = d;
-      document.querySelectorAll(".diff-card").forEach(el => el.classList.toggle("active", el.dataset.diff === d));
-    }
+    function pickDiff(d) { state.difficulty = d; document.querySelectorAll(".diff-card").forEach(el => el.classList.toggle("active", el.dataset.diff === d)); }
     function openOnboarding() { document.getElementById("onboarding").style.display = "flex"; }
     function startGame() {
       state.boss = document.getElementById("bossInput").value.trim() || "El Fantasma";
@@ -301,30 +180,13 @@
       state.heat = state.difficulty === "Strada" ? 6 : (state.difficulty === "Impero" ? 18 : 10);
       state.sicari = state.difficulty === "Strada" ? 30 : (state.difficulty === "Impero" ? 20 : 24);
       state.week = 1; state.cleanCash = 0;
-      state.cities.forEach(c => {
-        const owned = c.id === state.selectedId;
-        c.status = owned ? "CONQUISTATA" : "PRESIDIATA";
-        c.control = owned ? 100 : 0;
-        c.intel = owned ? 100 : 15;
-      });
-      const sc = currentCity();
-      map.setView([sc.lat, sc.lon], 3);
+      state.cities.forEach(c => { const owned = c.id === state.selectedId; c.status = owned ? "CONQUISTATA" : "PRESIDIATA"; c.control = owned ? 100 : 0; c.intel = owned ? 100 : 15; });
+      const sc = currentCity(); map.setView([sc.lat, sc.lon], 3);
       state.log = `Benvenuto ${state.boss} (${state.difficulty}). Base: ${sc.name}.`;
-      document.getElementById("onboarding").style.display = "none";
-      render();
+      document.getElementById("onboarding").style.display = "none"; render();
     }
-    function setTab(t) {
-      state.tab = t;
-      document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === t));
-      renderTab();
-    }
-    function infiltra() {
-      const c = currentCity();
-      if (state.cash < 6000) { state.log = "Fondi insufficienti."; return render(); }
-      state.cash -= 6000; c.intel = Math.min(100, c.intel + 25);
-      if (c.status === "PRESIDIATA") c.status = "CONTESA";
-      state.log = `Intel su ${c.name}: ${c.intel}%.`; render();
-    }
+    function setTab(t) { state.tab = t; document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === t)); renderTab(); }
+    function infiltra() { const c = currentCity(); if (state.cash < 6000) { state.log = "Fondi insufficienti."; return render(); } state.cash -= 6000; c.intel = Math.min(100, c.intel + 25); if (c.status === "PRESIDIATA") c.status = "CONTESA"; state.log = `Intel su ${c.name}: ${c.intel}%.`; render(); }
     function assalto() {
       const c = currentCity();
       if (c.status === "CONQUISTATA") { state.log = "Già conquistata."; return render(); }
@@ -333,104 +195,29 @@
       state.cash -= 12000;
       const bonus = state.crew.reduce((a, b) => a + b.skill * 3, 0);
       const dmg = Math.max(18, state.sicari * 2 + bonus + Math.floor(Math.random() * 30));
-      c.garrison = Math.max(0, c.garrison - dmg);
-      state.sicari = Math.max(4, state.sicari - 4);
-      state.heat = Math.min(100, state.heat + 8);
-      if (c.garrison === 0) { c.status = "CONQUISTATA"; c.control = 100; c.garrison = 35; state.log = `${c.name} conquistata!`; }
-      else { c.status = "SOTTO ASSEDIO"; state.log = `Assalto: guarnigione a ${c.garrison}.`; }
+      c.garrison = Math.max(0, c.garrison - dmg); state.sicari = Math.max(4, state.sicari - 4); state.heat = Math.min(100, state.heat + 8);
+      if (c.garrison === 0) { c.status = "CONQUISTATA"; c.control = 100; c.garrison = 35; state.log = `${c.name} conquistata!`; } else { c.status = "SOTTO ASSEDIO"; state.log = `Assalto: guarnigione a ${c.garrison}.`; }
       render();
     }
-    function difendi() {
-      const c = currentCity();
-      if (state.cash < 6000) { state.log = "Fondi insufficienti."; return render(); }
-      state.cash -= 6000; c.garrison += 18; state.log = `Difese +18 a ${c.name}.`; render();
-    }
-    function corrompi() {
-      const c = currentCity();
-      if (state.cash < 8000) { state.log = "Fondi insufficienti."; return render(); }
-      state.cash -= 8000; c.police = Math.max(5, c.police - 15); state.heat = Math.max(0, state.heat - 6);
-      state.log = `Polizia ridotta a ${c.name}.`; render();
-    }
-    function buyDrug() {
-      const c = currentCity(), cost = c.price * 10;
-      if (c.stock < 10 || state.cash < cost) { state.log = "Scorta o fondi insufficienti."; return render(); }
-      state.cash -= cost; c.stock -= 10; state.inventory[c.drug] += 10;
-      state.log = `Comprati 10g di ${c.drug} (-$${cost}).`; render();
-    }
-    function sellDrug() {
-      const c = currentCity();
-      if (state.inventory[c.drug] < 10) { state.log = `Non hai abbastanza ${c.drug}.`; return render(); }
-      const rev = Math.round(c.price * 10 * 1.15);
-      state.inventory[c.drug] -= 10; c.stock += 10; state.cash += rev; state.heat = Math.min(100, state.heat + 2);
-      state.log = `Venduti 10g di ${c.drug} (+$${rev}).`; render();
-    }
-    function ricicla() {
-      if (state.cash < 10000) { state.log = "Servono $10k."; return render(); }
-      state.cash -= 10000; state.cleanCash += 8000; state.log = "Riciclati $10k → $8k puliti."; render();
-    }
-    function recluta() {
-      if (state.cash < 7000) { state.log = "Servono $7k."; return render(); }
-      state.cash -= 7000; state.sicari += 8; state.log = "Reclutati +8 sicari."; render();
-    }
-    function hireLt() {
-      if (state.cash < 15000) { state.log = "Servono $15k."; return render(); }
-      state.cash -= 15000;
-      const names = ['Luca "Ferro"', "Sofia Reyes", "Viktor K.", "Dante Moretti"];
-      const m = { name: names[state.crew.length % names.length], role: "Tenente", skill: 2, salary: 1400 };
-      state.crew.push(m); state.sicari += 4; state.log = `Ingaggiato ${m.name}.`; render();
-    }
-    function upgradeLt(i) {
-      const m = state.crew[i], cost = m.skill * 6000;
-      if (state.cash < cost) { state.log = `Servono $${cost}.`; return render(); }
-      state.cash -= cost; m.skill += 1; m.salary += 450; state.log = `${m.name} salito a Lv.${m.skill}!`; render();
-    }
-    function nextWeek() {
-      state.week += 1;
-      const owned = state.cities.filter(c => c.status === "CONQUISTATA");
-      const rev = owned.reduce((a, c) => a + c.income, 0);
-      const sal = state.crew.reduce((a, m) => a + m.salary, 0);
-      state.cash = Math.max(0, state.cash + rev - sal);
-      state.heat = Math.max(0, state.heat - 2);
-      state.log = `Sett. ${state.week}: +$${rev} incassi, -$${sal} stipendi.`;
-      render();
-    }
+    function difendi() { const c = currentCity(); if (state.cash < 6000) { state.log = "Fondi insufficienti."; return render(); } state.cash -= 6000; c.garrison += 18; state.log = `Difese +18 a ${c.name}.`; render(); }
+    function corrompi() { const c = currentCity(); if (state.cash < 8000) { state.log = "Fondi insufficienti."; return render(); } state.cash -= 8000; c.police = Math.max(5, c.police - 15); state.heat = Math.max(0, state.heat - 6); state.log = `Polizia ridotta a ${c.name}.`; render(); }
+    function buyDrug() { const c = currentCity(), cost = c.price * 10; if (c.stock < 10 || state.cash < cost) { state.log = "Scorta o fondi insufficienti."; return render(); } state.cash -= cost; c.stock -= 10; state.inventory[c.drug] += 10; state.log = `Comprati 10g di ${c.drug} (-$${cost}).`; render(); }
+    function sellDrug() { const c = currentCity(); if (state.inventory[c.drug] < 10) { state.log = `Non hai abbastanza ${c.drug}.`; return render(); } const rev = Math.round(c.price * 10 * 1.15); state.inventory[c.drug] -= 10; c.stock += 10; state.cash += rev; state.heat = Math.min(100, state.heat + 2); state.log = `Venduti 10g di ${c.drug} (+$${rev}).`; render(); }
+    function ricicla() { if (state.cash < 10000) { state.log = "Servono $10k."; return render(); } state.cash -= 10000; state.cleanCash += 8000; state.log = "Riciclati $10k → $8k puliti."; render(); }
+    function recluta() { if (state.cash < 7000) { state.log = "Servono $7k."; return render(); } state.cash -= 7000; state.sicari += 8; state.log = "Reclutati +8 sicari."; render(); }
+    function hireLt() { if (state.cash < 15000) { state.log = "Servono $15k."; return render(); } state.cash -= 15000; const names = ['Luca "Ferro"', "Sofia Reyes", "Viktor K.", "Dante Moretti"]; const m = { name: names[state.crew.length % names.length], role: "Tenente", skill: 2, salary: 1400 }; state.crew.push(m); state.sicari += 4; state.log = `Ingaggiato ${m.name}.`; render(); }
+    function upgradeLt(i) { const m = state.crew[i], cost = m.skill * 6000; if (state.cash < cost) { state.log = `Servono $${cost}.`; return render(); } state.cash -= cost; m.skill += 1; m.salary += 450; state.log = `${m.name} salito a Lv.${m.skill}!`; render(); }
+    function nextWeek() { state.week += 1; const owned = state.cities.filter(c => c.status === "CONQUISTATA"); const rev = owned.reduce((a, c) => a + c.income, 0); const sal = state.crew.reduce((a, m) => a + m.salary, 0); state.cash = Math.max(0, state.cash + rev - sal); state.heat = Math.max(0, state.heat - 2); state.log = `Sett. ${state.week}: +$${rev} incassi, -$${sal} stipendi.`; render(); }
     function renderTab() {
       const c = currentCity(), el = document.getElementById("tabContent");
       if (state.tab === "Panoramica") {
-        el.innerHTML = `<div class="grid-stats">
-          <div class="kpi"><small>Controllo</small><strong>${c.control}%</strong></div>
-          <div class="kpi"><small>Intel (≥40%)</small><strong>${c.intel}%</strong></div>
-          <div class="kpi"><small>Guarnigione</small><strong>${c.garrison}</strong></div>
-          <div class="kpi"><small>Polizia</small><strong>${c.police}%</strong></div>
-          <div class="kpi"><small>Incasso/Sett.</small><strong>$${c.income}</strong></div>
-        </div>
-        <div class="actions">
-          <button onclick="infiltra()">Infiltra · $6k</button>
-          <button onclick="difendi()">Difendi · $6k</button>
-          <button onclick="corrompi()">Corrompi · $8k</button>
-        </div>`;
+        el.innerHTML = `<div class="grid-stats"><div class="kpi"><small>Controllo</small><strong>${c.control}%</strong></div><div class="kpi"><small>Intel (≥40%)</small><strong>${c.intel}%</strong></div><div class="kpi"><small>Guarnigione</small><strong>${c.garrison}</strong></div><div class="kpi"><small>Polizia</small><strong>${c.police}%</strong></div><div class="kpi"><small>Incasso/Sett.</small><strong>$${c.income}</strong></div></div><div class="actions"><button onclick="infiltra()">Infiltra · $6k</button><button onclick="difendi()">Difendi · $6k</button><button onclick="corrompi()">Corrompi · $8k</button></div>`;
       } else if (state.tab === "Droghe") {
-        el.innerHTML = `<div style="font-size:13px;margin-bottom:8px">Piazza <strong>${c.drug}</strong>: $${c.price}/g · Stock ${c.stock}g · Magazzino ${state.inventory[c.drug]}g</div>
-        <div class="actions">
-          <button class="good" onclick="buyDrug()">Compra 10g ($${c.price * 10})</button>
-          <button onclick="sellDrug()">Vendi 10g (+$${Math.round(c.price * 10 * 1.15)})</button>
-          <button onclick="ricicla()">Ricicla $10k → $8k</button>
-        </div>`;
+        el.innerHTML = `<div style="font-size:13px;margin-bottom:8px">Piazza <strong>${c.drug}</strong>: $${c.price}/g · Stock ${c.stock}g · Magazzino ${state.inventory[c.drug]}g</div><div class="actions"><button class="good" onclick="buyDrug()">Compra 10g ($${c.price * 10})</button><button onclick="sellDrug()">Vendi 10g (+$${Math.round(c.price * 10 * 1.15)})</button><button onclick="ricicla()">Ricicla $10k → $8k</button></div>`;
       } else if (state.tab === "Squadra") {
-        el.innerHTML = `<div class="actions">
-          <button class="primary" onclick="recluta()">Recluta +8 Sicari · $7k</button>
-          <button onclick="hireLt()">Ingaggia Luogotenente · $15k</button>
-        </div>
-        <div class="crew-list">${state.crew.map((m, i) => `<div class="crew-card">
-          <strong>${m.name}</strong><small style="color:var(--muted)">${m.role} · Lv.${m.skill} · $${m.salary}/s</small>
-          <button onclick="upgradeLt(${i})">Lv. +1 · $${(m.skill * 6000)/1000}k</button>
-        </div>`).join("")}</div>`;
+        el.innerHTML = `<div class="actions"><button class="primary" onclick="recluta()">Recluta +8 Sicari · $7k</button><button onclick="hireLt()">Ingaggia Luogotenente · $15k</button></div><div class="crew-list">${state.crew.map((m, i) => `<div class="crew-card"><strong>${m.name}</strong><small style="color:var(--muted)">${m.role} · Lv.${m.skill} · $${m.salary}/s</small><button onclick="upgradeLt(${i})">Lv. +1 · $${(m.skill * 6000)/1000}k</button></div>`).join("")}</div>`;
       } else {
-        el.innerHTML = `<div style="font-size:13px;margin-bottom:8px">Boss rivale: <strong>${c.boss}</strong> (Lv.${c.lvl}) · Intel ${c.intel}% · Guar. ${c.garrison}</div>
-        <div class="actions">
-          <button onclick="infiltra()">Ricognizione +25% · $6k</button>
-          <button class="danger" onclick="assalto()">Lancia Assalto · $12k</button>
-        </div>`;
+        el.innerHTML = `<div style="font-size:13px;margin-bottom:8px">Boss rivale: <strong>${c.boss}</strong> (Lv.${c.lvl}) · Intel ${c.intel}% · Guar. ${c.garrison}</div><div class="actions"><button onclick="infiltra()">Ricognizione +25% · $6k</button><button class="danger" onclick="assalto()">Lancia Assalto · $12k</button></div>`;
       }
     }
     function render() {
@@ -447,8 +234,7 @@
       document.getElementById("citySyndicate").textContent = c.syndicate;
       document.getElementById("citySub").textContent = `${c.country} · Piazza: ${c.drug} · Boss: ${c.boss} (Lv.${c.lvl})`;
       document.getElementById("logBox").textContent = state.log;
-      renderTab();
-      drawMap();
+      renderTab(); drawMap();
     }
     const sel = document.getElementById("startCitySelect");
     state.cities.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = `${c.name} — ${c.syndicate}`; sel.appendChild(o); });
