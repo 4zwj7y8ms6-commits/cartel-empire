@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cartel City: Empire Life</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <title>Cartel empire</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --panel: rgba(14, 20, 32, 0.88);
-      --border: rgba(255, 255, 255, 0.12);
+      --bg: #05080f;
+      --panel: rgba(15, 19, 26, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
       --accent: #f97316;
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -18,34 +17,31 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 35%, #162235 0%, var(--bg) 72%);
       color: var(--text);
       height: 100dvh;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    #map .leaflet-tile-pane {
-      filter: invert(100%) hue-rotate(180deg) brightness(82%) contrast(108%) saturate(55%);
-    }
-    #map { position: fixed; inset: 0; z-index: 1; background: #070b12; }
+    #globeWrap { position: fixed; inset: 0; z-index: 1; }
     .hud {
       position: relative; z-index: 10; display: flex; flex-wrap: wrap; gap: 8px;
       align-items: center; padding: 10px 12px; background: var(--panel);
-      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--border);
     }
     .pill {
-      background: rgba(0, 0, 0, 0.38); border: 1px solid var(--border);
-      border-radius: 999px; padding: 5px 10px; font-size: 12px;
-      display: flex; gap: 6px; align-items: center; font-variant-numeric: tabular-nums;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border);
+      border-radius: 12px; padding: 6px 12px; font-size: 12px;
+      display: flex; gap: 7px; align-items: center; font-variant-numeric: tabular-nums;
     }
     .pill span { color: var(--muted); }
-    .heat-wrap { display: flex; flex-direction: column; gap: 3px; min-width: 96px; }
-    .heat-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
-    .heat-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #22c55e, #eab308, #f97316, #ef4444); }
+    .heat-wrap { display: flex; flex-direction: column; gap: 4px; min-width: 112px; }
+    .heat-bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .heat-fill { height: 100%; width: 10%; background: linear-gradient(90deg, #f97316, #eab308, #22c55e); }
     .hud-actions { margin-left: auto; display: flex; gap: 8px; }
     button {
-      border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 13px;
       font-size: 12px; font-weight: 700; color: var(--text);
       background: rgba(255,255,255,0.09); cursor: pointer;
     }
@@ -53,23 +49,33 @@
     button.danger { background: #dc2626; color: #fff; border-color: transparent; }
     button.good { background: #16a34a; color: #fff; border-color: transparent; }
     .dossier {
-      position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 10;
-      background: var(--panel); backdrop-filter: blur(14px); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px; max-height: 48dvh; overflow-y: auto;
+      position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 10;
+      background: var(--panel); backdrop-filter: blur(16px); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; max-height: 46dvh; overflow-y: auto;
     }
     .dossier-top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,0.12); margin-left: 6px; }
+    .badge { font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.12); margin-left: 6px; }
+    .badge.ok { background: rgba(22, 163, 74, 0.28); color: #4ade80; }
     .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab.active { background: var(--accent); color: #090c12; }
-    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-bottom: 10px; }
-    .kpi { background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+    .tab.active { background: var(--accent); color: #090c12; border-color: transparent; }
+    .bars-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; }
+    .track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .fill { height: 100%; background: #e2e8f0; }
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .kpi { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
     .kpi small { display: block; color: var(--muted); font-size: 10px; }
     .kpi strong { font-size: 14px; font-variant-numeric: tabular-nums; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
     .crew-list { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
-    .crew-card { min-width: 175px; background: rgba(0,0,0,0.32); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
-    .log { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .overlay { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.82); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .crew-card { min-width: 175px; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .log { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .city-tag {
+      padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      color: #f8fafc; background: rgba(9, 13, 20, 0.72); border: 1px solid rgba(255,255,255,0.18);
+      white-space: nowrap; pointer-events: none; transform: translate(-50%, -140%);
+    }
+    .overlay { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal { width: 100%; max-width: 440px; background: #0f1726; border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
     input, select { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.35); color: var(--text); font-size: 14px; }
     .diff-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -78,11 +84,11 @@
   </style>
 </head>
 <body>
-  <div id="map"></div>
+  <div id="globeWrap"></div>
   <div class="hud">
     <div class="pill"><span>Cassa</span><strong id="hudCash">$25000</strong></div>
     <div class="pill"><span>Puliti</span><strong id="hudClean">$0</strong></div>
-    <div class="pill"><span>Paesi</span><strong id="hudOwned">1/8</strong></div>
+    <div class="pill"><span>Paesi</span><strong id="hudOwned">1/20</strong></div>
     <div class="pill"><span>Sicari</span><strong id="hudSicari">24</strong></div>
     <div class="pill heat-wrap">
       <div style="display:flex;justify-content:space-between;width:100%"><span>Calore</span><strong id="hudHeat">10%</strong></div>
@@ -97,8 +103,8 @@
   <div class="dossier">
     <div class="dossier-top">
       <div>
-        <strong id="cityTitle" style="font-size:17px">Roma</strong>
-        <span class="badge" id="cityStatus">CONQUISTATA</span>
+        <strong id="cityTitle" style="font-size:18px">Roma</strong>
+        <span class="badge ok" id="cityStatus">CONQUISTATA</span>
         <span class="badge" id="citySyndicate">Cosa Nostra</span>
         <div id="citySub" style="font-size:12px;color:var(--muted);margin-top:3px"></div>
       </div>
@@ -110,12 +116,11 @@
       </div>
     </div>
     <div id="tabContent"></div>
-    <div class="log" id="logBox">Seleziona una città sulla mappa per iniziare.</div>
+    <div class="log" id="logBox">Benvenuto El Fantasma (Cartello). Base: Roma.</div>
   </div>
   <div class="overlay" id="onboarding">
     <div class="modal">
-      <h2 style="margin:0">CARTEL CITY: EMPIRE LIFE</h2>
-      <div style="font-size:12px;color:var(--muted)">Funziona su iPhone, Android, iPad e Mac.</div>
+      <h2 style="margin:0">CARTEL EMPIRE</h2>
       <label style="font-size:12px;color:var(--muted)">Nome del Boss</label>
       <input id="bossInput" value="El Fantasma" />
       <label style="font-size:12px;color:var(--muted)">Difficoltà</label>
@@ -129,18 +134,20 @@
       <button class="primary" onclick="startGame()">Inizia Campagna</button>
     </div>
   </div>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/globe.gl@2.32.2/dist/globe.gl.min.js"></script>
   <script>
     const SYND_COLORS = {
-      "Cosa Nostra": "#2dd4bf", "Sinaloa": "#f97316", "Medellín": "#facc15",
-      "Bratva": "#ef4444", "Yakuza": "#f43f5e", "Five Families": "#38bdf8",
+      "Cosa Nostra": "#38bdf8", "Sinaloa": "#f97316", "Medellín": "#facc15",
+      "Bratva": "#ef4444", "Yakuza": "#f43f5e", "Five Families": "#60a5fa",
       "The Firm": "#a855f7", "PCC": "#22c55e"
     };
     const state = {
       boss: "El Fantasma", difficulty: "Cartello", week: 1,
       cash: 25000, cleanCash: 0, heat: 10, sicari: 24,
       selectedId: "roma", tab: "Panoramica",
-      log: "Seleziona una città sulla mappa per iniziare.",
+      log: "Benvenuto El Fantasma (Cartello). Base: Roma.",
       inventory: { Erba: 120, Hashish: 80, Cocaina: 40, Sintetiche: 60, Oppioidi: 25, "Metanfet.": 30 },
       crew: [
         { name: 'Marco "Lo Scuro"', role: "Capo Sicari", skill: 3, salary: 1200 },
@@ -148,29 +155,39 @@
       ],
       cities: [
         { id:"roma", name:"Roma", country:"Italia", syndicate:"Cosa Nostra", drug:"Erba", boss:"Don Vittorio", lvl:2, lat:41.9, lon:12.5, status:"CONQUISTATA", control:100, intel:100, garrison:45, police:25, income:6500, price:95, stock:140 },
-        { id:"madrid", name:"Madrid", country:"Spagna", syndicate:"Medellín", drug:"Cocaina", boss:"Mateo Ruiz", lvl:2, lat:40.4, lon:-3.7, status:"PRESIDIATA", control:0, intel:15, garrison:70, police:57, income:9400, price:310, stock:85 },
         { id:"londra", name:"Londra", country:"UK", syndicate:"The Firm", drug:"Sintetiche", boss:"Arthur King", lvl:3, lat:51.5, lon:-0.1, status:"PRESIDIATA", control:0, intel:15, garrison:85, police:63, income:11600, price:185, stock:95 },
+        { id:"berlino", name:"Berlino", country:"Germania", syndicate:"Bratva", drug:"Sintetiche", boss:"Klaus Meier", lvl:3, lat:52.5, lon:13.4, status:"PRESIDIATA", control:0, intel:15, garrison:80, police:55, income:10800, price:170, stock:100 },
         { id:"mosca", name:"Mosca", country:"Russia", syndicate:"Bratva", drug:"Oppioidi", boss:"Sergei Volkov", lvl:4, lat:55.7, lon:37.6, status:"PRESIDIATA", control:0, intel:15, garrison:100, police:69, income:13800, price:280, stock:75 },
         { id:"newyork", name:"New York", country:"USA", syndicate:"Five Families", drug:"Cocaina", boss:"Sal Greco", lvl:4, lat:40.7, lon:-74.0, status:"PRESIDIATA", control:0, intel:15, garrison:100, police:69, income:13800, price:390, stock:105 },
+        { id:"madrid", name:"Madrid", country:"Spagna", syndicate:"Medellín", drug:"Cocaina", boss:"Mateo Ruiz", lvl:2, lat:40.4, lon:-3.7, status:"PRESIDIATA", control:0, intel:15, garrison:70, police:57, income:9400, price:310, stock:85 },
+        { id:"parigi", name:"Parigi", country:"Francia", syndicate:"Cosa Nostra", drug:"Hashish", boss:"Henri Laurent", lvl:3, lat:48.8, lon:2.3, status:"PRESIDIATA", control:0, intel:15, garrison:75, police:60, income:10200, price:160, stock:110 },
+        { id:"istanbul", name:"Istanbul", country:"Turchia", syndicate:"Bratva", drug:"Oppioidi", boss:"Emre Kaya", lvl:3, lat:41.0, lon:28.9, status:"PRESIDIATA", control:0, intel:15, garrison:82, police:58, income:10900, price:210, stock:120 },
         { id:"messico", name:"Città del Messico", country:"Messico", syndicate:"Sinaloa", drug:"Metanfet.", boss:"Ismael Navarro", lvl:4, lat:19.4, lon:-99.1, status:"PRESIDIATA", control:0, intel:15, garrison:100, police:69, income:13800, price:190, stock:210 },
+        { id:"bogota", name:"Bogotà", country:"Colombia", syndicate:"Medellín", drug:"Cocaina", boss:"Camilo Ortiz", lvl:3, lat:4.7, lon:-74.1, status:"PRESIDIATA", control:0, intel:15, garrison:80, police:52, income:9800, price:140, stock:240 },
         { id:"rio", name:"Rio de Janeiro", country:"Brasile", syndicate:"PCC", drug:"Cocaina", boss:"Lucas Silva", lvl:3, lat:-22.9, lon:-43.2, status:"PRESIDIATA", control:0, intel:15, garrison:85, police:63, income:11600, price:270, stock:135 },
-        { id:"tokyo", name:"Tokyo", country:"Giappone", syndicate:"Yakuza", drug:"Sintetiche", boss:"Kenji Sato", lvl:4, lat:35.7, lon:139.7, status:"PRESIDIATA", control:0, intel:15, garrison:100, police:69, income:13800, price:295, stock:80 }
+        { id:"buenosaires", name:"Buenos Aires", country:"Argentina", syndicate:"PCC", drug:"Cocaina", boss:"Matias Sosa", lvl:2, lat:-34.6, lon:-58.4, status:"PRESIDIATA", control:0, intel:15, garrison:65, police:49, income:8800, price:210, stock:120 },
+        { id:"cairo", name:"Il Cairo", country:"Egitto", syndicate:"The Firm", drug:"Hashish", boss:"Tariq Hassan", lvl:2, lat:30.0, lon:31.2, status:"PRESIDIATA", control:0, intel:15, garrison:68, police:54, income:9100, price:130, stock:150 },
+        { id:"lagos", name:"Lagos", country:"Nigeria", syndicate:"The Firm", drug:"Sintetiche", boss:"Chidi Okafor", lvl:3, lat:6.5, lon:3.4, status:"PRESIDIATA", control:0, intel:15, garrison:78, police:50, income:9600, price:155, stock:160 },
+        { id:"dubai", name:"Dubai", country:"EAU", syndicate:"The Firm", drug:"Sintetiche", boss:"Omar Al-Mansoor", lvl:4, lat:25.2, lon:55.3, status:"PRESIDIATA", control:0, intel:15, garrison:95, police:72, income:14500, price:340, stock:90 },
+        { id:"mumbai", name:"Mumbai", country:"India", syndicate:"Yakuza", drug:"Oppioidi", boss:"Rohan Kulkarni", lvl:3, lat:19.0, lon:72.8, status:"PRESIDIATA", control:0, intel:15, garrison:84, police:56, income:10400, price:165, stock:175 },
+        { id:"bangkok", name:"Bangkok", country:"Thailandia", syndicate:"Yakuza", drug:"Metanfet.", boss:"Somchai Chai", lvl:3, lat:13.7, lon:100.5, status:"PRESIDIATA", control:0, intel:15, garrison:82, police:58, income:10700, price:175, stock:190 },
+        { id:"tokyo", name:"Tokyo", country:"Giappone", syndicate:"Yakuza", drug:"Sintetiche", boss:"Kenji Sato", lvl:4, lat:35.7, lon:139.7, status:"PRESIDIATA", control:0, intel:15, garrison:100, police:69, income:13800, price:295, stock:80 },
+        { id:"seoul", name:"Seoul", country:"Corea del Sud", syndicate:"Yakuza", drug:"Sintetiche", boss:"Min-Jun Park", lvl:3, lat:37.5, lon:127.0, status:"PRESIDIATA", control:0, intel:15, garrison:86, police:66, income:12100, price:265, stock:90 },
+        { id:"sydney", name:"Sydney", country:"Australia", syndicate:"PCC", drug:"Metanfet.", boss:"Liam Vance", lvl:3, lat:-33.8, lon:151.2, status:"PRESIDIATA", control:0, intel:15, garrison:78, police:64, income:11400, price:320, stock:85 }
       ]
     };
-    const map = L.map("map", { worldCopyJump: true }).setView([24, 12], 2);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap" }).addTo(map);
-    const layers = {};
+
+    const globe = Globe()(document.getElementById("globeWrap"))
+      .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-night.jpg")
+      .bumpImageUrl("https://unpkg.com/three-globe/example/img/earth-topology.png")
+      .backgroundColor("#05080f")
+      .showAtmosphere(true)
+      .atmosphereColor("#38bdf8")
+      .atmosphereAltitude(0.14);
+
+    globe.pointOfView({ lat: 42, lng: 14, altitude: 1.9 }, 0);
+
     function currentCity() { return state.cities.find(c => c.id === state.selectedId) || state.cities[0]; }
-    function drawMap() {
-      state.cities.forEach(c => {
-        const color = c.status === "CONQUISTATA" ? "#22c55e" : (SYND_COLORS[c.syndicate] || "#94a3b8");
-        if (layers[c.id]) { map.removeLayer(layers[c.id].circle); map.removeLayer(layers[c.id].marker); }
-        const circle = L.circle([c.lat, c.lon], { radius: c.id === state.selectedId ? 950000 : 620000, color, fillColor: color, fillOpacity: 0.22, weight: c.id === state.selectedId ? 3 : 1.5 }).addTo(map);
-        const marker = L.circleMarker([c.lat, c.lon], { radius: c.id === state.selectedId ? 9 : 6, color: c.id === state.selectedId ? "#facc15" : "#000", fillColor: color, fillOpacity: 1, weight: 2 }).addTo(map);
-        marker.on("click", () => { state.selectedId = c.id; render(); });
-        layers[c.id] = { circle, marker };
-      });
-    }
     function pickDiff(d) { state.difficulty = d; document.querySelectorAll(".diff-card").forEach(el => el.classList.toggle("active", el.dataset.diff === d)); }
     function openOnboarding() { document.getElementById("onboarding").style.display = "flex"; }
     function startGame() {
@@ -181,9 +198,11 @@
       state.sicari = state.difficulty === "Strada" ? 30 : (state.difficulty === "Impero" ? 20 : 24);
       state.week = 1; state.cleanCash = 0;
       state.cities.forEach(c => { const owned = c.id === state.selectedId; c.status = owned ? "CONQUISTATA" : "PRESIDIATA"; c.control = owned ? 100 : 0; c.intel = owned ? 100 : 15; });
-      const sc = currentCity(); map.setView([sc.lat, sc.lon], 3);
+      const sc = currentCity();
+      globe.pointOfView({ lat: sc.lat, lng: sc.lon, altitude: 1.85 }, 900);
       state.log = `Benvenuto ${state.boss} (${state.difficulty}). Base: ${sc.name}.`;
-      document.getElementById("onboarding").style.display = "none"; render();
+      document.getElementById("onboarding").style.display = "none";
+      render();
     }
     function setTab(t) { state.tab = t; document.querySelectorAll(".tab").forEach(el => el.classList.toggle("active", el.dataset.tab === t)); renderTab(); }
     function infiltra() { const c = currentCity(); if (state.cash < 6000) { state.log = "Fondi insufficienti."; return render(); } state.cash -= 6000; c.intel = Math.min(100, c.intel + 25); if (c.status === "PRESIDIATA") c.status = "CONTESA"; state.log = `Intel su ${c.name}: ${c.intel}%.`; render(); }
@@ -208,10 +227,51 @@
     function hireLt() { if (state.cash < 15000) { state.log = "Servono $15k."; return render(); } state.cash -= 15000; const names = ['Luca "Ferro"', "Sofia Reyes", "Viktor K.", "Dante Moretti"]; const m = { name: names[state.crew.length % names.length], role: "Tenente", skill: 2, salary: 1400 }; state.crew.push(m); state.sicari += 4; state.log = `Ingaggiato ${m.name}.`; render(); }
     function upgradeLt(i) { const m = state.crew[i], cost = m.skill * 6000; if (state.cash < cost) { state.log = `Servono $${cost}.`; return render(); } state.cash -= cost; m.skill += 1; m.salary += 450; state.log = `${m.name} salito a Lv.${m.skill}!`; render(); }
     function nextWeek() { state.week += 1; const owned = state.cities.filter(c => c.status === "CONQUISTATA"); const rev = owned.reduce((a, c) => a + c.income, 0); const sal = state.crew.reduce((a, m) => a + m.salary, 0); state.cash = Math.max(0, state.cash + rev - sal); state.heat = Math.max(0, state.heat - 2); state.log = `Sett. ${state.week}: +$${rev} incassi, -$${sal} stipendi.`; render(); }
+
+    function drawGlobe() {
+      const rings = state.cities.map(c => ({
+        lat: c.lat, lng: c.lon,
+        maxR: c.id === state.selectedId ? 9.5 : 6.2,
+        propagationSpeed: c.id === state.selectedId ? 2.2 : 1.1,
+        repeatPeriod: 1600,
+        color: c.status === "CONQUISTATA" ? "#22c55e" : (SYND_COLORS[c.syndicate] || "#94a3b8")
+      }));
+      const htmlMarkers = state.cities.map(c => ({
+        lat: c.lat, lng: c.lon, id: c.id, name: c.name,
+        color: c.status === "CONQUISTATA" ? "#22c55e" : (SYND_COLORS[c.syndicate] || "#94a3b8")
+      }));
+      globe
+        .ringsData(rings)
+        .ringColor(d => d.color)
+        .ringMaxRadius("maxR")
+        .ringPropagationSpeed("propagationSpeed")
+        .ringRepeatPeriod("repeatPeriod")
+        .htmlElementsData(htmlMarkers)
+        .htmlElement(d => {
+          const wrap = document.createElement("div");
+          wrap.style.cursor = "pointer";
+          wrap.style.pointerEvents = "auto";
+          wrap.innerHTML = `<div style="width:11px;height:11px;border-radius:50%;background:${d.color};border:2px solid #fff;transform:translate(-50%,-50%)"></div><div class="city-tag">${d.name}</div>`;
+          wrap.onclick = () => { state.selectedId = d.id; globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: 1.8 }, 700); render(); };
+          return wrap;
+        });
+    }
+
     function renderTab() {
       const c = currentCity(), el = document.getElementById("tabContent");
       if (state.tab === "Panoramica") {
-        el.innerHTML = `<div class="grid-stats"><div class="kpi"><small>Controllo</small><strong>${c.control}%</strong></div><div class="kpi"><small>Intel (≥40%)</small><strong>${c.intel}%</strong></div><div class="kpi"><small>Guarnigione</small><strong>${c.garrison}</strong></div><div class="kpi"><small>Polizia</small><strong>${c.police}%</strong></div><div class="kpi"><small>Incasso/Sett.</small><strong>$${c.income}</strong></div></div><div class="actions"><button onclick="infiltra()">Infiltra · $6k</button><button onclick="difendi()">Difendi · $6k</button><button onclick="corrompi()">Corrompi · $8k</button></div>`;
+        el.innerHTML = `
+          <div class="bars-row">
+            <div><div class="bar-head"><span>Controllo</span><strong>${c.control}%</strong></div><div class="track"><div class="fill" style="width:${c.control}%"></div></div></div>
+            <div><div class="bar-head"><span>Intel (assalto ≥ 40%)</span><strong>${c.intel}%</strong></div><div class="track"><div class="fill" style="width:${c.intel}%"></div></div></div>
+          </div>
+          <div class="grid-stats">
+            <div class="kpi"><small>Guarnigione</small><strong>${c.garrison}</strong></div>
+            <div class="kpi"><small>Polizia</small><strong>${c.police}%</strong></div>
+            <div class="kpi"><small>Incasso/Sett.</small><strong>$${c.income}</strong></div>
+            <div class="kpi"><small>Calore</small><strong>${state.heat}%</strong></div>
+          </div>
+          <div class="actions"><button onclick="infiltra()">Infiltra · $6k</button><button onclick="difendi()">Difendi · $6k</button><button onclick="corrompi()">Corrompi · $8k</button></div>`;
       } else if (state.tab === "Droghe") {
         el.innerHTML = `<div style="font-size:13px;margin-bottom:8px">Piazza <strong>${c.drug}</strong>: $${c.price}/g · Stock ${c.stock}g · Magazzino ${state.inventory[c.drug]}g</div><div class="actions"><button class="good" onclick="buyDrug()">Compra 10g ($${c.price * 10})</button><button onclick="sellDrug()">Vendi 10g (+$${Math.round(c.price * 10 * 1.15)})</button><button onclick="ricicla()">Ricicla $10k → $8k</button></div>`;
       } else if (state.tab === "Squadra") {
@@ -220,6 +280,7 @@
         el.innerHTML = `<div style="font-size:13px;margin-bottom:8px">Boss rivale: <strong>${c.boss}</strong> (Lv.${c.lvl}) · Intel ${c.intel}% · Guar. ${c.garrison}</div><div class="actions"><button onclick="infiltra()">Ricognizione +25% · $6k</button><button class="danger" onclick="assalto()">Lancia Assalto · $12k</button></div>`;
       }
     }
+
     function render() {
       const c = currentCity();
       document.getElementById("hudCash").textContent = "$" + state.cash;
@@ -230,12 +291,15 @@
       document.getElementById("heatFill").style.width = state.heat + "%";
       document.getElementById("hudWeek").textContent = state.week;
       document.getElementById("cityTitle").textContent = c.name;
-      document.getElementById("cityStatus").textContent = c.status;
+      const st = document.getElementById("cityStatus");
+      st.textContent = c.status;
+      st.className = "badge" + (c.status === "CONQUISTATA" ? " ok" : "");
       document.getElementById("citySyndicate").textContent = c.syndicate;
       document.getElementById("citySub").textContent = `${c.country} · Piazza: ${c.drug} · Boss: ${c.boss} (Lv.${c.lvl})`;
       document.getElementById("logBox").textContent = state.log;
-      renderTab(); drawMap();
+      renderTab(); drawGlobe();
     }
+
     const sel = document.getElementById("startCitySelect");
     state.cities.forEach(c => { const o = document.createElement("option"); o.value = c.id; o.textContent = `${c.name} — ${c.syndicate}`; sel.appendChild(o); });
     render();
