@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg: #05080f;
-      --panel: rgba(15, 19, 26, 0.88);
+      --panel: rgba(15, 19, 26, 0.90);
       --border: rgba(255, 255, 255, 0.14);
       --accent: #f97316;
       --text: #f8fafc;
@@ -78,11 +78,6 @@
     .crew-card { min-width: 175px; background: rgba(0,0,0,0.35); border: 1px solid var(--border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
     .log { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .log.alert { color: #fca5a5; font-weight: 700; }
-    .city-tag {
-      padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
-      color: #f8fafc; background: rgba(9, 13, 20, 0.72); border: 1px solid rgba(255,255,255,0.18);
-      white-space: nowrap; pointer-events: none; transform: translate(-50%, -140%);
-    }
     .overlay { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,0.84); display: none; align-items: center; justify-content: center; padding: 16px; }
     .modal { width: 100%; max-width: 450px; background: #0f1726; border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
     input, select { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,0.35); color: var(--text); font-size: 14px; }
@@ -90,22 +85,22 @@
     .diff-card { text-align: left; padding: 10px; border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); }
     .diff-card.active { border-color: var(--accent); background: rgba(249,115,22,0.2); }
 
-    @media (max-width: 820px) {
-      .hud { padding: 7px 8px; gap: 6px; }
-      .pill { padding: 5px 9px; font-size: 11px; border-radius: 10px; }
-      .heat-wrap { min-width: 86px; }
+    @media (max-width: 920px) {
+      .hud { padding: 6px 8px; gap: 6px; }
+      .pill { padding: 4px 8px; font-size: 11px; border-radius: 10px; }
+      .heat-wrap { min-width: 82px; }
       button { padding: 6px 10px; font-size: 11px; }
-      .dossier { left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); padding: 10px; border-radius: 14px; max-height: 36dvh; }
-      .dossier-top { gap: 6px; margin-bottom: 7px; }
-      .bars-row { gap: 8px; margin-bottom: 7px; }
-      .grid-stats { grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 7px; }
-      .kpi { padding: 6px 8px; }
-      .kpi strong { font-size: 13px; }
-      .city-tag { font-size: 10px; padding: 1px 6px; }
-    }
-    @media (orientation: landscape) and (max-height: 520px) {
-      .dossier { max-height: 38dvh; padding: 8px 10px; }
-      .grid-stats { grid-template-columns: repeat(4, 1fr); }
+      .dossier {
+        left: max(8px, env(safe-area-inset-left));
+        right: max(8px, env(safe-area-inset-right));
+        bottom: max(6px, env(safe-area-inset-bottom));
+        padding: 9px 11px; border-radius: 14px; max-height: 36dvh;
+      }
+      .dossier-top { gap: 6px; margin-bottom: 6px; }
+      .bars-row { gap: 8px; margin-bottom: 6px; }
+      .grid-stats { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+      .kpi { padding: 5px 7px; }
+      .kpi strong { font-size: 12px; }
     }
   </style>
 </head>
@@ -240,7 +235,7 @@
       .atmosphereColor("#38bdf8")
       .atmosphereAltitude(0.14);
 
-    function defaultAltitude() { return window.innerWidth < 820 ? 2.45 : 1.9; }
+    function defaultAltitude() { return window.innerWidth < 920 ? 2.45 : 1.9; }
     globe.pointOfView({ lat: 42, lng: 14, altitude: defaultAltitude() }, 0);
 
     function syncGlobeSize() {
@@ -248,14 +243,14 @@
         globe.width(window.innerWidth).height(window.innerHeight);
       }
     }
-    window.addEventListener("resize", syncGlobeSize);
+    window.addEventListener("resize", () => requestAnimationFrame(syncGlobeSize));
     window.addEventListener("orientationchange", () => {
       setTimeout(() => {
         syncGlobeSize();
         if (screen.orientation && typeof screen.orientation.lock === "function") {
           screen.orientation.lock("landscape").catch(() => {});
         }
-      }, 250);
+      }, 260);
     });
 
     function cfg() { return HARDCORE[state.difficulty] || HARDCORE["Cartello Brutale"]; }
@@ -505,24 +500,32 @@
         repeatPeriod: c.status === "SOTTO ASSEDIO" ? 900 : 1600,
         color: c.status === "CONQUISTATA" ? "#22c55e" : (c.status === "SOTTO ASSEDIO" ? "#ef4444" : (SYND_COLORS[c.syndicate] || "#94a3b8"))
       }));
-      const htmlMarkers = state.cities.map(c => ({
-        lat: c.lat, lng: c.lon, id: c.id, name: c.name,
-        color: c.status === "CONQUISTATA" ? "#22c55e" : (c.status === "SOTTO ASSEDIO" ? "#ef4444" : (SYND_COLORS[c.syndicate] || "#94a3b8"))
+
+      const labels = state.cities.map(c => ({
+        lat: c.lat, lng: c.lon, id: c.id, text: c.name,
+        color: c.status === "CONQUISTATA" ? "#4ade80" : (c.status === "SOTTO ASSEDIO" ? "#fca5a5" : "#f8fafc")
       }));
+
       globe
         .ringsData(rings)
         .ringColor(d => d.color)
         .ringMaxRadius("maxR")
         .ringPropagationSpeed("propagationSpeed")
         .ringRepeatPeriod("repeatPeriod")
-        .htmlElementsData(htmlMarkers)
-        .htmlElement(d => {
-          const wrap = document.createElement("div");
-          wrap.style.cursor = "pointer";
-          wrap.style.pointerEvents = "auto";
-          wrap.innerHTML = `<div style="width:11px;height:11px;border-radius:50%;background:${d.color};border:2px solid #fff;transform:translate(-50%,-50%)"></div><div class="city-tag">${d.name}</div>`;
-          wrap.onclick = () => { state.selectedId = d.id; globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: defaultAltitude() }, 700); render(); };
-          return wrap;
+        .htmlElementsData([])
+        .labelsData(labels)
+        .labelLat("lat")
+        .labelLng("lng")
+        .labelText("text")
+        .labelSize(d => d.id === state.selectedId ? 1.55 : 1.15)
+        .labelDotRadius(d => d.id === state.selectedId ? 0.55 : 0.35)
+        .labelColor("color")
+        .labelResolution(2)
+        .labelAltitude(0.015)
+        .onLabelClick(d => {
+          state.selectedId = d.id;
+          globe.pointOfView({ lat: d.lat, lng: d.lng, altitude: defaultAltitude() }, 700);
+          render();
         });
     }
 
